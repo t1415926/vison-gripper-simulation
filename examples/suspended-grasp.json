@@ -1,0 +1,142 @@
+{
+  "format_version": "1.2.0",
+  "suite": "custom_cube",
+  "task_id": 0,
+  "task_name": "cube_tabletop",
+  "initial_state": 0,
+  "seed": 239749322,
+  "target": "cube_1",
+  "instruction": "Grasp the masked object and carry it while maintaining a stable grasp.",
+  "robot": "Panda",
+  "camera": "agentview",
+  "image_size": 256,
+  "control_hz": 20,
+  "max_steps": 320,
+  "settle_steps": 0,
+  "lift_height_m": 0.08,
+  "hold_steps": 10,
+  "output_dir": "/aidata/Dts/vison-gripper-simulation-release/outputs/example",
+  "motion": {
+    "enabled": false,
+    "type": "static",
+    "direction_xy": [
+      1.0,
+      0.0
+    ],
+    "half_range_m": 0.03,
+    "speed_mps": 0.01,
+    "start_delay_s": 1.0,
+    "acceleration_mps2": 0.05,
+    "seed": 42,
+    "loop_radius_m": 0.15
+  },
+  "suspension": {
+    "enabled": true,
+    "target_asset": "cylinder",
+    "target_size": [
+      0.02,
+      0.02
+    ],
+    "target_rgba": [
+      0.1,
+      0.65,
+      0.25,
+      1.0
+    ],
+    "background_style": "wood_light",
+    "start_at_approach": false,
+    "environment_type": "suspended_target_grasp",
+    "motion_type": "linear_pingpong_3d",
+    "reference_frame": "robot_base",
+    "origin_position": [
+      0.4864304799354647,
+      0.03183008211617257,
+      0.5837878514719912
+    ],
+    "origin_orientation": [
+      0.9974445205314008,
+      -0.0152933543321097,
+      0.03496423656251493,
+      -0.06039903920392353
+    ],
+    "direction_xyz": [
+      -0.036993948624207795,
+      -1.0,
+      -0.45936796225370047
+    ],
+    "half_range_m": 0.04,
+    "ellipse_radii_m": [
+      0.035,
+      0.025
+    ],
+    "plane_normal": [
+      1.0,
+      0.0,
+      0.3
+    ],
+    "speed_mps": 0.01,
+    "acceleration_mps2": 0.05,
+    "start_delay_s": 0.0,
+    "seed": 239749322,
+    "position_kp": 8.0,
+    "position_kd": 1.2,
+    "orientation_kp": 0.04,
+    "orientation_kd": 0.006,
+    "max_tracking_force_n": 1.5,
+    "max_gravity_force_n": 3.0,
+    "max_torque_nm": 0.06,
+    "force_rate_nps": 10.0,
+    "torque_rate_nmps": 0.4,
+    "contact_weight": 0.08,
+    "contact_recovery_s": 0.05,
+    "capture_confirm_s": 0.15,
+    "release_hysteresis_s": 0.04,
+    "fade_s": 0.05,
+    "gravity_assistance": false,
+    "release_behavior": "fall",
+    "workspace_lower": [
+      0.3,
+      -0.23,
+      0.22
+    ],
+    "workspace_upper": [
+      0.7,
+      0.23,
+      0.72
+    ],
+    "safety_margin_m": 0.015,
+    "max_tracking_error_m": 0.18,
+    "relative_speed_mps": 0.08,
+    "relative_position_m": 0.012,
+    "relative_angle_rad": 0.2,
+    "evaluation_hold_s": 0.4,
+    "transport_distance_m": 0.035,
+    "assistance_force_tolerance_n": 0.002,
+    "assistance_torque_tolerance_nm": 0.0002
+  },
+  "spatial": {
+    "family": "side",
+    "robot_position": [
+      0.3934008013208309,
+      0.014570895748717514,
+      0.5394344850737824
+    ],
+    "robot_euler_deg": [
+      0.5697642123045368,
+      -78.56129776283255,
+      1.4897106393716246
+    ],
+    "robot_seed": 608838789,
+    "object_seed": 239749322,
+    "approach_angle_deg": 77.89132204907784,
+    "approach_azimuth_deg": 25.0,
+    "closing_axis": 1,
+    "distractor_variant": "box_tall_yellow",
+    "distractor_position": [
+      0.47851389941159195,
+      0.10780515945637095,
+      0.4514222869165297
+    ],
+    "distractor_motion": "hover"
+  }
+}

@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+BUNDLE_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+SIM_PYTHON="${SIM_PYTHON:-/home/Dts/.conda/envs/Dts/bin/python}"
+if [[ ! -x "$SIM_PYTHON" ]]; then
+  echo 'Set SIM_PYTHON to the Python 3.11 interpreter with the documented dependencies.' >&2
+  exit 1
+fi
+export PYTHONNOUSERSITE=1
+export PYTHONPATH="$BUNDLE_ROOT/vendor:$BUNDLE_ROOT/third_party/LIBERO:$BUNDLE_ROOT"
+export LIBERO_CONFIG_PATH="$BUNDLE_ROOT/.local/libero"
+export MUJOCO_GL=egl
+export PYOPENGL_PLATFORM=egl
+export MUJOCO_EGL_DEVICE_ID="${MUJOCO_EGL_DEVICE_ID:-0}"
+export OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}"
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+mkdir -p "$LIBERO_CONFIG_PATH"
+# Regenerate only this bundle's config so copying the folder to another path works.
+"$SIM_PYTHON" "$BUNDLE_ROOT/scripts/configure_paths.py"
+cd "$BUNDLE_ROOT"
+exec "$SIM_PYTHON" "$@"

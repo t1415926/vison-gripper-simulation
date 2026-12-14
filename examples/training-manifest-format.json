@@ -1,0 +1,35 @@
+{
+  "template_only": true,
+  "dataset_version": "visual-gripper-waypoint-labels-v2",
+  "manifest_version": "example-format-only",
+  "camera_convention": "mujoco_opengl",
+  "pixel_convention": "zero-based pixel centers, u right, v down",
+  "image_hw": [256, 256],
+  "control_hz": 20,
+  "policy_inputs": ["rgb", "target_mask", "gripper_mask"],
+  "calibration_by_view": {
+    "V0": {"K": "REPLACE_WITH_3x3_INTRINSICS", "T_CG": "REPLACE_WITH_4x4_G_TO_CAMERA_TRANSFORM"}
+  },
+  "visual_waypoint_provenance": {
+    "view_ids": ["V0"],
+    "views_per_source": 1,
+    "waypoint_frame": "absolute future G poses in observation-time frozen camera",
+    "horizon": 20
+  },
+  "multiview_provenance": {
+    "views": [{"id": "V0", "offset_camera_local_m": [0, 0, 0], "pitch_down_deg": 0, "yaw_deg": 0}]
+  },
+  "split_provenance": {"grouping": "source trajectory and initial-state group, inherited frozen split"},
+  "gripper_mask_provenance": {"semantics": "visible union of two finger visual geoms; occlusion retained"},
+  "episodes": [{
+    "episode_id": "SOURCE_ID-v0",
+    "source_episode_id": "SOURCE_ID",
+    "view_id": "V0",
+    "initial_state": 0,
+    "split": "train",
+    "transitions": 110,
+    "path": "episodes/train/SOURCE_ID-v0.h5",
+    "gripper_mask_sidecar": {"path": "episodes/train/SOURCE_ID-v0.h5", "sha256": "REPLACE_WITH_SHA256", "size": 0},
+    "visual_waypoint_labels": {"path": "episodes/train/SOURCE_ID-v0.h5", "sha256": "REPLACE_WITH_SHA256", "size": 0}
+  }]
+}

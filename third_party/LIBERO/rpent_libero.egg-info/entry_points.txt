@@ -1,0 +1,3 @@
+[console_scripts]
+libero-download-assets = libero.libero.utils.download_utils:_assets_cli
+libero-download-datasets = libero.libero.utils.download_utils:_datasets_cli
